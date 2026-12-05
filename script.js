@@ -31,6 +31,31 @@ function normalizeWhatsAppBrandMarks() {
 }
 
 normalizeWhatsAppBrandMarks();
+/* ==========================================================
+   SELECTEUR DE LANGUE — drapeaux accessibles FR / EN / ES
+========================================================== */
+function renderLanguageFlags() {
+    const flags = {
+        fr: '<svg class="language-flag-icon" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg"><rect width="10" height="20" fill="#1b3fa6"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ed2939"/></svg>',
+        en: '<svg class="language-flag-icon" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg"><rect width="30" height="20" fill="#012169"/><path d="M0 0 30 20M30 0 0 20" stroke="#fff" stroke-width="5"/><path d="M0 0 30 20M30 0 0 20" stroke="#c8102e" stroke-width="2"/><path d="M15 0v20M0 10h30" stroke="#fff" stroke-width="8"/><path d="M15 0v20M0 10h30" stroke="#c8102e" stroke-width="4"/></svg>',
+        es: '<svg class="language-flag-icon" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg"><rect width="30" height="5" fill="#aa151b"/><rect y="5" width="30" height="10" fill="#f1bf00"/><rect y="15" width="30" height="5" fill="#aa151b"/></svg>'
+    };
+    const names = { fr: "Français", en: "English", es: "Español" };
+
+    document.querySelectorAll(".lang-switch a").forEach((link) => {
+        const code = (link.dataset.lang || link.textContent.trim()).toLowerCase();
+        if (!Object.prototype.hasOwnProperty.call(flags, code)) return;
+
+        link.innerHTML = flags[code];
+        link.classList.add("language-flag-link");
+        link.setAttribute("aria-label", names[code]);
+        link.setAttribute("title", names[code]);
+        const icon = link.querySelector("svg");
+        if (icon) icon.setAttribute("aria-hidden", "true");
+    });
+}
+
+renderLanguageFlags();
 
 
 
