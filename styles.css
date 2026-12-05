@@ -5436,3 +5436,31 @@ button:focus-visible {
         backdrop-filter: blur(7px);
     }
 }
+
+
+/* Drapeaux du sélecteur de langue : rendu net sur mobile et ordinateur */
+.lang-switch a.language-flag-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    min-height: 32px;
+    padding: 6px 7px;
+    font-size: 0;
+    line-height: 1;
+}
+
+.lang-switch .language-flag-icon {
+    display: block;
+    width: 23px;
+    height: 16px;
+    flex: 0 0 auto;
+    overflow: hidden;
+    border-radius: 2px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .35);
+}
+
+.lang-switch a.language-flag-link:focus-visible {
+    outline: 2px solid var(--blue, #287cff);
+    outline-offset: 3px;
+}
