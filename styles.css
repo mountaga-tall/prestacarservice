@@ -1229,6 +1229,7 @@ textarea {
 }
 
 
+.section-heading h1,
 .section-heading h2,
 .about-content h2 {
 
@@ -1250,6 +1251,7 @@ textarea {
 }
 
 
+.section-heading h1 span,
 .section-heading h2 span,
 .about-content h2 span,
 .cta-content h2 span {
