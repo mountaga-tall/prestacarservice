@@ -293,3 +293,39 @@ for (const asset of portfolioLogoAssets) {
 }
 
 console.log("Site checks passed: " + htmlFiles.length + " HTML pages, local paths/anchors, inline scripts/JSON-LD, PWA icons/cache, slogans, and 3 localized catalogues.");
+
+
+// SEO regression checks: indexable pages must have unique metadata, self-canonicals,
+// reciprocal language alternatives, and sitemap coverage.
+const sitemap = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
+const sitemapUrls = new Set([...sitemap.matchAll(/<loc>(https:\/\/prestacarservice\.com\/[^<]+)<\/loc>/g)].map(match => match[1]));
+assert.equal(sitemapUrls.size, 32, "Sitemap should contain the 32 canonical indexable URLs.");
+const seenTitles = new Map();
+for (const [file, html] of htmlByPath.entries()) {
+    if (file === "offline.html" || file === "index.html") continue;
+    const titleMatches = [...html.matchAll(/<title[^>]*>([\s\S]*?)<\/title>/gi)];
+    const descriptionMatches = [...html.matchAll(/<meta\s+name=["']description["']\s+content=["']([^"']*)["'][^>]*>/gi)];
+    const canonicalMatches = [...html.matchAll(/<link\s+rel=["']canonical["']\s+href=["']([^"']*)["'][^>]*>/gi)];
+    assert.equal(titleMatches.length, 1, file + " must have exactly one title.");
+    assert.ok(titleMatches[0][1].trim(), file + " has an empty title.");
+    assert.equal(descriptionMatches.length, 1, file + " must have exactly one meta description.");
+    assert.ok(descriptionMatches[0][1].trim().length >= 50, file + " has a missing or too-short meta description.");
+    assert.equal(canonicalMatches.length, 1, file + " must have exactly one canonical URL.");
+    const canonical = canonicalMatches[0][1];
+    assert.ok(canonical.startsWith("https://prestacarservice.com/"), file + " has a non-canonical domain.");
+    assert.ok(sitemapUrls.has(canonical), file + " canonical URL is missing from sitemap.xml.");
+    const titleKey = titleMatches[0][1].trim().toLowerCase();
+    assert.ok(!seenTitles.has(titleKey), file + " duplicates title from " + seenTitles.get(titleKey));
+    seenTitles.set(titleKey, file);
+
+    const alternates = [...html.matchAll(/<link\s+rel=["']alternate["']\s+hreflang=["']([^"']+)["']\s+href=["']([^"']+)["'][^>]*>/gi)];
+    for (const alternate of alternates) {
+        const targetPath = new URL(alternate[2]).pathname;
+        const targetFile = resolveLocalFile(targetPath);
+        assert.ok(targetFile && htmlByPath.has(targetFile), file + " has a hreflang target that does not resolve: " + alternate[2]);
+        const targetHtml = htmlByPath.get(targetFile);
+        assert.ok(targetHtml.includes('href="' + canonical + '"'), file + " has a non-reciprocal hreflang mapping: " + alternate[2]);
+    }
+}
+assert.ok(sitemap.includes('xmlns:xhtml="http://www.w3.org/1999/xhtml"'), "Sitemap is missing the XHTML namespace for language alternates.");
+assert.ok(sitemap.includes('hreflang="x-default"'), "Sitemap is missing x-default language alternatives.");
