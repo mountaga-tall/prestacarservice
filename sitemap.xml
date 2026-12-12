@@ -166,7 +166,7 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://prestacarservice.com/fr/realisations/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://prestacarservice.com/en/realisations/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://prestacarservice.com/es/realizaciones/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://prestacarservice.com/fr/realizaciones/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prestacarservice.com/fr/realisations/"/>
   </url>
   <url>
     <loc>https://prestacarservice.com/fr/references/</loc>
@@ -190,7 +190,7 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://prestacarservice.com/fr/references/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://prestacarservice.com/en/references/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://prestacarservice.com/es/referencias/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://prestacarservice.com/fr/referencias/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prestacarservice.com/fr/references/"/>
   </url>
   <url>
     <loc>https://prestacarservice.com/fr/contact/</loc>
@@ -214,7 +214,7 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://prestacarservice.com/fr/contact/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://prestacarservice.com/en/contact/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://prestacarservice.com/es/contacto/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://prestacarservice.com/fr/contacto/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prestacarservice.com/fr/contact/"/>
   </url>
   <url>
     <loc>https://prestacarservice.com/privacy/</loc>
