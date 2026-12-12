@@ -825,7 +825,7 @@ textarea {
         translateY(-4px);
 
     border-color:
-        rgba(255,255,255,.35);
+        rgba(255,255,255,.72);
 
     background:
         rgba(255,255,255,.08);
@@ -2622,6 +2622,7 @@ textarea {
 }
 
 
+.footer-links h3,
 .footer-links h4 {
 
     font-family:
