@@ -1,9 +1,9 @@
 /* ==========================================================
    PRESTACAR SERVICES
-   SERVICE WORKER V50 — fast PWA install prompt + installed detection
+   SERVICE WORKER V51 — fast PWA install prompt + installed detection
 ========================================================== */
 
-const CACHE_NAME = "prestacar-services-v50";
+const CACHE_NAME = "prestacar-services-v51";
 const OFFLINE_URL = "./offline.html";
 
 const APP_SHELL = [
@@ -16,8 +16,6 @@ const APP_SHELL = [
     "./manifest.json",
     "./icons/prestacar-192.png",
     "./icons/prestacar-512.png",
-    "./icons/prestacar-192.svg",
-    "./icons/prestacar-512.svg",
     "./logo.jpg?v=5",
     "./logos%20sites/neo.webp",
     "./logos%20sites/lashish.webp",
